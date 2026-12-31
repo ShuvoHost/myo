@@ -1,6 +1,8 @@
 package com.example.myapps;
 
+import android.annotation.SuppressLint;
 import android.content.DialogInterface;
+import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -13,9 +15,11 @@ import androidx.core.view.WindowInsetsCompat;
 import android.app.Dialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,11 +30,13 @@ public class SalaryCalculator extends AppCompatActivity{
 
     private EditText etTotalSalary, etAttendanceBonus, etTransport,
             etOters, etHour,etAbsentDay,etTiffinDay,etTiffinTaka,etNightDay,etNightTaka;
-    private Button btnCalculate;
+    private Button btnCalculate,vissibilityBTNFORTiffinNight;
+private LinearLayout tiffinAndNightVisibility;
 
-    private int health = 750;
-    private int transportFixed = 450;
-    private int food = 1250;
+    private int health = 1000;
+    private int transportFixed = 730;
+    private int food = 1500;
+
     private double bariVaraPercent = 1.5;
 
     @Override
@@ -49,6 +55,31 @@ public class SalaryCalculator extends AppCompatActivity{
         etTiffinTaka = findViewById(R.id.etTiffinTaka);
         etNightDay = findViewById(R.id.etNightDay);
         etNightTaka = findViewById(R.id.etNightTaka);
+        vissibilityBTNFORTiffinNight = findViewById(R.id.visibilityBTN);
+        tiffinAndNightVisibility = findViewById(R.id.tiffinNightVissibilityLL);
+
+        vissibilityBTNFORTiffinNight.setOnClickListener(new View.OnClickListener() {
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void onClick(View v) {
+                if (vissibilityBTNFORTiffinNight.getText().equals("Yes")){
+                    tiffinAndNightVisibility.setVisibility(View.VISIBLE);
+                    vissibilityBTNFORTiffinNight.setText("No");
+
+
+                } else if (vissibilityBTNFORTiffinNight.getText().equals("No")){
+                    {
+                        tiffinAndNightVisibility.setVisibility(View.GONE);
+                        etNightDay.setText("");
+                        etNightTaka.setText("");
+                        etTiffinDay.setText("");
+                        etTiffinTaka.setText("");
+
+                    }
+
+                }
+            }
+        });
 
         btnCalculate.setOnClickListener(v -> calculateSalary());
     }
@@ -330,140 +361,4 @@ public class SalaryCalculator extends AppCompatActivity{
         }
 
 
-    // Ager Code
-/*    private void calculateSalary() {
-
-        String stSalaryStr = etTotalSalary.getText().toString().trim();
-        String stOtHourStr = etHour.getText().toString().trim();
-        String stAttendanceBns = etAttendanceBonus.getText().toString().trim();
-        String stTransport = etTransport.getText().toString().trim();
-        String stOthers = etOters.getText().toString().trim();
-        String stAbsent = etAbsentDay.getText().toString().trim();
-        String stTiffinDay = etTiffinDay.getText().toString().trim();
-        String stTiffinTaka = etTiffinTaka.getText().toString().trim();
-        String stNightDay = etNightDay.getText().toString().trim();
-        String stNIghtTaka = etNightTaka.getText().toString().trim();
-
-        // ✅ Validation (important)
-        if (stSalaryStr.isEmpty()) {
-            etTotalSalary.setError("Enter total salary");
-            return;
-        }
-        if (stOtHourStr.isEmpty()) {
-            etHour.setError("Enter OT hour");
-            return;
-        }
-
-
-            boolean tiffinValid = validateTiffin();
-            boolean nightValid = validateNight();
-
-            if (!tiffinValid || !nightValid) {
-                return;
-            }
-
-            // এখানে তোমার ডাটাবেজে সেভ করার কোড বসবে
-            // Tiffin এবং Night দুটোই বাদ দেওয়া থাকলেও
-            // অন্য ইনপুটের তথ্য সেভ করা যাবে।
-
-
-
-
-
-
-
-        double totalSalary = Double.parseDouble(stSalaryStr);
-        double otHour = Double.parseDouble(stOtHourStr);
-        double attendance = Double.parseDouble(stAttendanceBns);
-        double transportInput = Double.parseDouble(stTransport);
-        double others = Double.parseDouble(stOthers);
-        double absent = Double.parseDouble(stAbsent);
-        double tiffinday = Double.parseDouble(stTiffinDay);
-        double tiffinTaka = Double.parseDouble(stTiffinTaka);
-        double nightDay = Double.parseDouble(stNightDay);
-        double nightTaka = Double.parseDouble(stNIghtTaka);
-
-        // ===================== LOGIC =====================
-        double basicWithoutHouse = totalSalary - health - transportFixed - food;
-        double finalBasic = basicWithoutHouse / bariVaraPercent;
-
-        double absentFormula = finalBasic / 30;
-        double absentFinalCost = absent * absentFormula;
-
-        double overtimeRate = (finalBasic / 208) * 2;
-        double otAmount = otHour * overtimeRate;
-
-        // Just Tiffin Bill And Night Bill
-        double tiffinBillFormula = tiffinday * tiffinTaka;
-        double nightBillFormula = nightDay * nightTaka;
-
-        double totalSalaryAll = otAmount + attendance + transportInput + others + totalSalary;
-
-        double totalSaleryWithABsentCost = totalSalaryAll - absentFinalCost;
-        // ✅ Correct parameter passing
-        salaryCalculator(
-                totalSaleryWithABsentCost,
-                otAmount,
-                attendance,
-                transportInput,
-                others,
-                finalBasic,
-                overtimeRate,
-                absentFinalCost,
-                tiffinBillFormula,
-                nightBillFormula
-        );
-    }
-
-
-    private boolean validateNight() {
-
-        String day = etNightDay.getText().toString().trim();
-        String taka = etNightTaka.getText().toString().trim();
-
-        // দুটোই খালি থাকলে Night বাদ
-        if (day.isEmpty() && taka.isEmpty()) {
-            return true;
-        }
-
-        if (day.isEmpty() || taka.isEmpty()) {
-            etNightDay.setError(
-                    day.isEmpty() ? "Night Day দিন" : null
-            );
-
-            etNightTaka.setError(
-                    taka.isEmpty() ? "Night Bill Taka দিন" : null
-            );
-
-            return false;
-        }
-
-        return true;
-    }
-
-    private boolean validateTiffin() {
-
-        String day = etTiffinDay.getText().toString().trim();
-        String taka = etTiffinTaka.getText().toString().trim();
-
-        // দুটোই খালি থাকলে Tiffin বাদ
-        if (day.isEmpty() && taka.isEmpty()) {
-            return true;
-        }
-
-        // একটি পূরণ করা হয়েছে, অন্যটি খালি
-        if (day.isEmpty() || taka.isEmpty()) {
-            etTiffinDay.setError(
-                    day.isEmpty() ? "Tiffin Day দিন" : null
-            );
-
-            etTiffinTaka.setError(
-                    taka.isEmpty() ? "Tiffin Taka দিন" : null
-            );
-
-            return false;
-        }
-
-        return true;
-    }*/
 }

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".IncreementActivity">
+
+   <LinearLayout
+       android:layout_width="match_parent"
+       android:layout_height="wrap_content"
+       android:padding="10dp"
+       android:orientation="vertical">
+
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:padding="5dp"
+           android:orientation="horizontal">
+
+           <TextView
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="OT Rate Increement"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textSize="20sp"
+               android:layout_weight="1"/>
+
+           <TextView
+               android:id="@+id/increementOTTV"
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="0"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textAlignment="center"
+               android:textSize="18sp"
+               android:layout_weight="1"/>
+
+       </LinearLayout>
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:padding="5dp"
+           android:orientation="horizontal">
+
+           <TextView
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="Overtime Rate"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textSize="20sp"
+               android:layout_weight="1"/>
+
+           <TextView
+               android:id="@+id/newOTRateTV"
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="0"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textAlignment="center"
+               android:textSize="18sp"
+               android:maxLength="5"
+               android:layout_weight="1"/>
+
+       </LinearLayout>
+
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:padding="5dp"
+           android:orientation="horizontal">
+
+           <TextView
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="Total Increement"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textSize="20sp"
+               android:layout_weight="1"/>
+
+           <TextView
+               android:id="@+id/yerlyTotalIncreement"
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="0"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:maxLength="6"
+               android:textAlignment="center"
+               android:textSize="18sp"
+               android:layout_weight="1"/>
+
+       </LinearLayout>
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:padding="5dp"
+           android:orientation="horizontal">
+
+           <TextView
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="Basic Salary"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textSize="20sp"
+               android:layout_weight="1"/>
+
+           <TextView
+               android:id="@+id/basicIncreenentTV"
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="0"
+               android:maxLength="7"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textAlignment="center"
+               android:textSize="18sp"
+               android:layout_weight="1"/>
+
+       </LinearLayout>
+
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:padding="5dp"
+           android:orientation="horizontal">
+
+           <TextView
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="Now Grose Salary"
+               android:textColor="@color/black"
+               android:textStyle="bold"
+               android:textSize="20sp"
+               android:layout_weight="1"/>
+
+           <TextView
+               android:id="@+id/newGroseTV"
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="0"
+               android:textColor="@color/anotherrot"
+               android:textStyle="bold"
+               android:textAlignment="center"
+               android:textSize="24sp"
+               android:maxLength="8"
+               android:layout_weight="1"/>
+
+       </LinearLayout>
+
+   </LinearLayout>
+
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_margin="20dp"
+        android:padding="10dp"
+        >
+        <EditText
+            android:id="@+id/pastGroseSalary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Total Salary (Grose Salary)"
+            android:textAlignment="center"
+            android:textSize="20sp"
+            android:inputType="number"
+            android:maxLength="6"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:textColorHint="#464545"
+            />
+
+        <EditText
+            android:id="@+id/increementPersent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Increement Persent"
+            android:textAlignment="center"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:inputType="number"
+            android:maxLength="2"
+            android:textColorHint="#464545"
+            android:textColor="@color/black"
+            />
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/increementBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/rootColour"
+        android:text="Increement"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:padding="10dp"
+        android:textStyle="bold"
+        android:textSize="25sp"/>
+
+
+
+</LinearLayout>

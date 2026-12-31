@@ -3,6 +3,7 @@ package com.example.myapps;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -14,6 +15,9 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
@@ -21,7 +25,7 @@ import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
-    private LinearLayout iconAdd,history,jobyear,calculator_icon;
+   // private LinearLayout iconAdd,history,jobyear,calculator_icon;
     private TextView overtimeTV;
     DataViewModel dataViewModel;
     private Calendar currentCalendar;
@@ -32,12 +36,22 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
 
-        iconAdd = findViewById(R.id.add_icon);
-        history = findViewById(R.id.history_icon);
-        overtimeTV = findViewById(R.id.otMain);
-        jobyear = findViewById(R.id.JobYear_icon);
-        calculator_icon = findViewById(R.id.calculator_icon);
+       // iconAdd = findViewById(R.id.add_icon);
+      //  history = findViewById(R.id.history_icon);
+      // overtimeTV = findViewById(R.id.tvTotalOvertimeHour);
+      //  jobyear = findViewById(R.id.JobYear_icon);
+      //  calculator_icon = findViewById(R.id.calculator_icon);
 
+
+        TextView overtimeTV = findViewById(R.id.tvTotalOvertimeHour);
+
+        MaterialCardView cardCalculator = findViewById(R.id.cardCalculator);
+        MaterialCardView cardHistory = findViewById(R.id.cardHistory);
+        MaterialCardView cardAddOvertime = findViewById(R.id.cardAddOvertime);
+        MaterialCardView cardJobYears = findViewById(R.id.cardJobYears);
+        FrameLayout history = findViewById(R.id.historyFrameLayout);
+
+        FloatingActionButton fabAddOvertime = findViewById(R.id.fabAddOvertime);
 
         // Calendar
         currentCalendar = Calendar.getInstance();
@@ -68,7 +82,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
              //   totalOt.setText("Total : " + total);
-                 overtimeTV.setText("Total : " + total);
+                 overtimeTV.setText(String.valueOf(total));
             }
         });
 
@@ -81,13 +95,29 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-        iconAdd.setOnClickListener(new View.OnClickListener() {
+        cardAddOvertime.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                MainActivity.this.startActivity(new Intent(MainActivity.this, IncreementActivity.class));
+            }
+        });
+
+        fabAddOvertime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 MainActivity.this.startActivity(new Intent(MainActivity.this, AddDataActivity.class));
+
             }
         });
 
+        cardHistory.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                MainActivity.this.startActivity(new Intent(MainActivity.this, ListActivity.class));
+
+
+            }
+        });
         history.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -97,7 +127,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        jobyear.setOnClickListener(new View.OnClickListener() {
+        cardJobYears.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 MainActivity.this.startActivity(new Intent(MainActivity.this, AgeCalculator.class));
@@ -106,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        calculator_icon.setOnClickListener(new View.OnClickListener() {
+        cardCalculator.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 MainActivity.this.startActivity(new Intent(MainActivity.this, SalaryCalculator.class));

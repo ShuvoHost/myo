@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApps">
         <activity
+            android:name=".IncreementActivity"
+            android:exported="false" />
+        <activity
             android:name=".SalaryCalculator"
             android:exported="false" />
         <activity

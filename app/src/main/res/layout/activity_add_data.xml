@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F7FB"
+    android:orientation="vertical"
     tools:context=".AddDataActivity">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:src="@drawable/overtime_addbg"
+        android:scaleType="fitCenter"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="5dp"
+        android:contentDescription="Overtime Illustration"
+     />
 
 
     <LinearLayout
@@ -16,7 +27,8 @@
         android:layout_marginEnd="10dp"
         android:gravity="center"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        >
 
         <LinearLayout
             android:id="@+id/otll"
@@ -61,6 +73,8 @@
             android:orientation="horizontal"
             android:paddingBottom="10dp"
             android:paddingTop="10dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_input"
             >
 
             <Spinner
@@ -68,6 +82,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:padding="5dp"
+                />
+
+            <View
+                android:layout_width="2dp"
+                android:layout_height="25dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/inputBoxBorder"
                 />
 
             <TextView
@@ -76,18 +98,15 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textColor="@color/black"
-                android:gravity="center"
-                android:padding="2dp"
+                android:padding="5dp"
                 android:text="Date Set"
+                android:drawableStart="@drawable/outline_calendar_month_24"
                 android:textSize="20sp"
+                android:textAlignment="center"
+                android:drawablePadding="3dp"
                 android:textStyle="bold" />
 
         </LinearLayout>
-
-
-
-
-
 
 
 
@@ -106,4 +125,4 @@
 
 
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

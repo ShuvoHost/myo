@@ -26,24 +26,11 @@
             android:textStyle="bold"
             android:textColor="#000000" />
 
-        <!-- Button -->
-        <Button
-            android:id="@+id/btnCalculate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Calculate"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#ABC9C7"
-            android:padding="10dp"
-            android:layout_marginRight="20dp"
-            android:layout_marginLeft="20dp"
-            android:textSize="20sp"/>
 
 
     </LinearLayout>
 
-
+    <!-- All Input Fileds -->
     <LinearLayout
         android:id="@+id/scLL"
         android:layout_width="match_parent"
@@ -56,6 +43,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="15dp"
+            android:paddingBottom="10dp"
             android:scrollbars="vertical"
            >
 
@@ -263,138 +251,175 @@
 
                 </LinearLayout>
 
-                <!-- ================= ROW 4 ================= -->
+
+                <!-- ================= ROW 4 And ROW 5 tiffin and night  ================= -->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_margin="5dp"
+    >
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:text="Tiffin Bill And Night Bill?"
+        android:textColor="@color/rootColour"
+        android:layout_weight="1.5"/>
+
+    <Button
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:layout_weight="1"
+        android:textSize="15sp"
+        android:text="Yes"
+        android:backgroundTint="@color/anotherrot"
+        android:id="@+id/visibilityBTN"/>
+</LinearLayout>
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:id="@+id/tiffinNightVissibilityLL"
+                    android:layout_marginBottom="10dp"
+                    android:visibility="gone">
 
-                    <!-- Tiffin Day -->
+                    <!-- ================= ROW 4 ================= -->
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_margin="8dp"
-                        android:layout_weight="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:background="@drawable/bg_card"
-                        android:orientation="vertical"
-                        android:padding="12dp">
+                        android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Tiffin Day"
-                            android:textAlignment="center"
-                            android:textColor="#555555"
-                            android:textSize="12sp" />
+                        <!-- Tiffin Day -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="100dp"
+                            android:layout_margin="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:padding="12dp">
 
-                        <EditText
-                            android:id="@+id/etTiffinDay"
-                            android:layout_width="match_parent"
-                            android:layout_height="42dp"
-                            android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_input"
-                            android:gravity="center"
-                            android:hint="0"
-                            android:inputType="number" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Tiffin Day"
+                                android:textAlignment="center"
+                                android:textColor="#555555"
+                                android:textSize="12sp" />
+
+                            <EditText
+                                android:id="@+id/etTiffinDay"
+                                android:layout_width="match_parent"
+                                android:layout_height="42dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/bg_input"
+                                android:gravity="center"
+                                android:hint="0"
+                                android:inputType="number" />
+                        </LinearLayout>
+
+                        <!-- Tiffin per Day Taka -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="100dp"
+                            android:layout_margin="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Tiffin Taka"
+                                android:textAlignment="center"
+                                android:textColor="#555555"
+                                android:textSize="12sp" />
+
+                            <EditText
+                                android:id="@+id/etTiffinTaka"
+                                android:layout_width="match_parent"
+                                android:layout_height="42dp"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center"
+                                android:hint="0"
+                                android:background="@drawable/bg_input"
+                                android:inputType="number" />
+                        </LinearLayout>
+
                     </LinearLayout>
 
-                    <!-- Tiffin per Day Taka -->
+
+                    <!-- ================= ROW 5 ================= -->
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_margin="8dp"
-                        android:layout_weight="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
                         android:background="@drawable/bg_card"
-                        android:orientation="vertical"
-                        android:padding="12dp">
+                        android:layout_marginTop="8dp"
+                        >
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Tiffin Taka"
-                            android:textAlignment="center"
-                            android:textColor="#555555"
-                            android:textSize="12sp" />
+                        <!-- Night Day -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="100dp"
+                            android:layout_margin="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:padding="12dp">
 
-                        <EditText
-                            android:id="@+id/etTiffinTaka"
-                            android:layout_width="match_parent"
-                            android:layout_height="42dp"
-                            android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_input"
-                            android:gravity="center"
-                            android:hint="0"
-                            android:inputType="number" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Night Day"
+                                android:textAlignment="center"
+                                android:textColor="#555555"
+                                android:textSize="12sp" />
+
+                            <EditText
+                                android:id="@+id/etNightDay"
+                                android:layout_width="match_parent"
+                                android:layout_height="42dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/bg_input"
+                                android:gravity="center"
+                                android:hint="0"
+                                android:inputType="number" />
+                        </LinearLayout>
+
+                        <!-- Night Bil per Day Taka -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="100dp"
+                            android:layout_margin="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Night Bill Taka"
+                                android:textAlignment="center"
+                                android:textColor="#555555"
+                                android:textSize="12sp" />
+
+                            <EditText
+                                android:id="@+id/etNightTaka"
+                                android:layout_width="match_parent"
+                                android:layout_height="42dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/bg_input"
+                                android:gravity="center"
+                                android:hint="0"
+                                android:inputType="number" />
+                        </LinearLayout>
+
                     </LinearLayout>
 
                 </LinearLayout>
 
-
-                <!-- ================= ROW 5 ================= -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <!-- Night Day -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_margin="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_card"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Night Day"
-                            android:textAlignment="center"
-                            android:textColor="#555555"
-                            android:textSize="12sp" />
-
-                        <EditText
-                            android:id="@+id/etNightDay"
-                            android:layout_width="match_parent"
-                            android:layout_height="42dp"
-                            android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_input"
-                            android:gravity="center"
-                            android:hint="0"
-                            android:inputType="number" />
-                    </LinearLayout>
-
-                    <!-- Night Bil per Day Taka -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_margin="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_card"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Night Bill Taka"
-                            android:textAlignment="center"
-                            android:textColor="#555555"
-                            android:textSize="12sp" />
-
-                        <EditText
-                            android:id="@+id/etNightTaka"
-                            android:layout_width="match_parent"
-                            android:layout_height="42dp"
-                            android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_input"
-                            android:gravity="center"
-                            android:hint="0"
-                            android:inputType="number" />
-                    </LinearLayout>
-
-                </LinearLayout>
 
 
             </LinearLayout>
@@ -404,18 +429,20 @@
     </LinearLayout>
 
 
-    <LinearLayout
+    <!-- Button -->
+    <Button
+        android:id="@+id/btnCalculate"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
-        android:orientation="horizontal"
-        android:layout_margin="0dp"
-        android:gravity="center_horizontal"
-        android:layout_below="@+id/scLL"
-        android:padding="5dp"
-        >
-
-    </LinearLayout>
-
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:backgroundTint="@color/rootColour"
+        android:padding="10dp"
+        android:text="Calculate"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+   android:layout_alignParentBottom="true"
+        android:textStyle="bold" />
 
 
 

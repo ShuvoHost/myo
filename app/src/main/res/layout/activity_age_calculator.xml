@@ -33,6 +33,8 @@
         android:hint="Day (DD)"
         android:inputType="number"
         android:maxLength="2"
+        android:textColor="@color/black"
+        android:textColorHint="#64748B"
         android:singleLine="true"
         android:padding="14dp"
         android:backgroundTint="#2563EB" />
@@ -44,7 +46,9 @@
         android:hint="Month (MM)"
         android:inputType="number"
         android:maxLength="2"
+        android:textColor="@color/black"
         android:singleLine="true"
+        android:textColorHint="#64748B"
         android:layout_marginTop="12dp"
         android:padding="14dp"
         android:backgroundTint="#2563EB" />
@@ -55,8 +59,10 @@
         android:layout_height="wrap_content"
         android:hint="Year (YYYY)"
         android:inputType="number"
+        android:textColorHint="#64748B"
         android:maxLength="4"
         android:singleLine="true"
+        android:textColor="@color/black"
         android:layout_marginTop="12dp"
         android:padding="14dp"
         android:backgroundTint="#2563EB" />
@@ -68,6 +74,7 @@
         android:text="Calculate Age"
         android:textAllCaps="false"
         android:textSize="20sp"
+        android:textColor="@color/white"
         android:backgroundTint="@color/rootColour"
         android:layout_marginTop="28dp"
         android:padding="12dp" />

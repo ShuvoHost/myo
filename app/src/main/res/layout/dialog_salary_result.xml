@@ -46,7 +46,7 @@
             android:textSize="25sp"
             android:maxLength="9"
             android:textStyle="bold"
-            android:textColor="#45BD4A" />
+            android:textColor="@color/anotherrot" />
     </LinearLayout>
 
 

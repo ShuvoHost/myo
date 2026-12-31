@@ -3,8 +3,14 @@
     <style name="Base.Theme.MyApps" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-        <item name="android:statusBarColor">@color/white</item>
+<!--        <item name="android:statusBarColor">@color/white</item>-->
+<!--        <item name="android:windowLightStatusBar">false</item>-->
+
+        <item name="colorPrimary">#2457D6</item>
+        <item name="colorSecondary">#2457D6</item>
+        <item name="android:statusBarColor">@color/rootColour</item>
         <item name="android:windowLightStatusBar">false</item>
+
 
     </style>
 
